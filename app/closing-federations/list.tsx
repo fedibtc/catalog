@@ -18,7 +18,7 @@ const deepLink = (invite: string) =>
 export default function ClosingFederationList({
     federations,
 }: {
-    federations: Array<ClosingFederation & { hasEnded: boolean }>
+    federations: ClosingFederation[]
 }) {
     return (
         <Flex col className="w-full items-center">
@@ -32,6 +32,12 @@ export default function ClosingFederationList({
                     money out before it closes.
                 </Text>
 
+                {federations.length === 0 && (
+                    <Text variant="caption">
+                        No federations are closing right now.
+                    </Text>
+                )}
+
                 <Flex col gap={2}>
                     {federations.map((federation) => (
                         <Flex
@@ -44,9 +50,7 @@ export default function ClosingFederationList({
                             <Flex col gap={1} grow>
                                 <Text weight="medium">{federation.name}</Text>
                                 <Text variant="caption">
-                                    {federation.hasEnded
-                                        ? `Closed ${formatDate(federation.endsAt)}. Fedi may not open it any more. If you had money in it, contact Fedi support.`
-                                        : `Closes ${formatDate(federation.endsAt)}`}
+                                    Closes {formatDate(federation.endsAt)}
                                 </Text>
                             </Flex>
                             <Button
