@@ -1,0 +1,13 @@
+{
+    "name": "CATSAT",
+    "id": "catsat",
+    "url": "https://catsat.zapm.uk/",
+    "iconUrl": "https://catsat.zapm.uk/assets/icons/catsat-favicon.png",
+    "description": "One-hand Bitcoin arcade space shooter: fight fiat, save your sats",
+    "extendedDescription": "CATSAT is a retro arcade space shooter from ZAPM Arcade, played with one hand: drag to move, and your ship fires on its own. Clear waves of fiat invaders stage by stage, save your score to the Hall of Fame, and tip the makers over Lightning.",
+    "keywords": [
+        "game",
+        "arcade",
+        "shooter"
+    ]
+}
