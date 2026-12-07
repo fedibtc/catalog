@@ -7,9 +7,9 @@ test.describe("Browser Mode - Search", () => {
 
     test("filter by name shows matching app", async ({ page, catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.getSearchInput().fill("Boltz")
+        await catalogPage.getSearchInput().fill("Tapnob")
         await expect(catalogPage.getFilteredResultsHeading()).toBeVisible()
-        await expect(page.locator("img[alt='Boltz']").first()).toBeVisible()
+        await expect(page.locator("img[alt='Tapnob']").first()).toBeVisible()
     })
 
     test("filter by description keyword", async ({ page, catalogPage }) => {
@@ -30,7 +30,7 @@ test.describe("Browser Mode - Search", () => {
 
     test("shows filtered results count header", async ({ catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.getSearchInput().fill("Boltz")
+        await catalogPage.getSearchInput().fill("Tapnob")
         await expect(catalogPage.getFilteredResultsHeading()).toBeVisible()
     })
 
@@ -66,7 +66,7 @@ test.describe("Browser Mode - Search", () => {
 
     test("clearing search restores full catalog", async ({ catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.getSearchInput().fill("Boltz")
+        await catalogPage.getSearchInput().fill("Tapnob")
         await expect(catalogPage.getFilteredResultsHeading()).toBeVisible()
 
         await catalogPage.getSearchInput().clear()

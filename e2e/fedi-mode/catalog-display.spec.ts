@@ -30,13 +30,13 @@ test.describe("Fedi Mode - Page Load with Fedi API", () => {
         catalogPage,
     }) => {
         await injectFediMock(page, {
-            installedApps: [{ url: "https://boltz.exchange/" }],
+            installedApps: [{ url: "https://www.tapnob.com/fedi" }],
         })
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
-        const boltzCard = catalogPage.getMiniAppCard("Boltz")
-        const addedButton = boltzCard.getByRole("button", {
+        const tapnobCard = catalogPage.getMiniAppCard("Tapnob")
+        const addedButton = tapnobCard.getByRole("button", {
             name: "Added",
             exact: true,
         })

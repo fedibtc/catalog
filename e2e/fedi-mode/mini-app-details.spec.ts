@@ -9,7 +9,7 @@ test.describe("Fedi Mode - Details Modal", () => {
         await injectFediMock(page)
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(
@@ -22,11 +22,11 @@ test.describe("Fedi Mode - Details Modal", () => {
         catalogPage,
     }) => {
         await injectFediMock(page, {
-            installedApps: [{ url: "https://boltz.exchange/" }],
+            installedApps: [{ url: "https://www.tapnob.com/fedi" }],
         })
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         const addedButton = dialog.getByRole("button", {
@@ -44,7 +44,7 @@ test.describe("Fedi Mode - Details Modal", () => {
         await injectFediMock(page)
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(
@@ -52,17 +52,17 @@ test.describe("Fedi Mode - Details Modal", () => {
         ).toBeVisible()
 
         await dialog
-            .getByTestId(`${miniAppTestId("Boltz")}-details-qr-open`)
+            .getByTestId(`${miniAppTestId("Tapnob")}-details-qr-open`)
             .click()
         await expect(
-            dialog.getByTestId(`${miniAppTestId("Boltz")}-details-qr-view`),
+            dialog.getByTestId(`${miniAppTestId("Tapnob")}-details-qr-view`),
         ).toBeVisible()
         await dialog
-            .getByTestId(`${miniAppTestId("Boltz")}-details-qr-close`)
+            .getByTestId(`${miniAppTestId("Tapnob")}-details-qr-close`)
             .click()
 
         await dialog
-            .getByTestId(`${miniAppTestId("Boltz")}-details-copy`)
+            .getByTestId(`${miniAppTestId("Tapnob")}-details-copy`)
             .click()
         await expect(
             page.getByText("Copied to clipboard", { exact: true }),
