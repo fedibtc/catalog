@@ -10,8 +10,8 @@ test.describe("Fedi Mode - Install Flow", () => {
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
-        const boltzCard = catalogPage.getMiniAppCard("Boltz")
-        const addButton = boltzCard.getByRole("button", {
+        const tapnobCard = catalogPage.getMiniAppCard("Tapnob")
+        const addButton = tapnobCard.getByRole("button", {
             name: "Add",
             exact: true,
         })
@@ -19,10 +19,10 @@ test.describe("Fedi Mode - Install Flow", () => {
         await addButton.click()
 
         await expect(
-            boltzCard.getByRole("button", { name: "Added", exact: true }),
+            tapnobCard.getByRole("button", { name: "Added", exact: true }),
         ).toBeVisible()
         await expect(
-            boltzCard.getByRole("button", { name: "Added", exact: true }),
+            tapnobCard.getByRole("button", { name: "Added", exact: true }),
         ).toBeDisabled()
     })
 
@@ -34,15 +34,15 @@ test.describe("Fedi Mode - Install Flow", () => {
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
-        const boltzCard = catalogPage.getMiniAppCard("Boltz")
-        await boltzCard
+        const tapnobCard = catalogPage.getMiniAppCard("Tapnob")
+        await tapnobCard
             .getByRole("button", { name: "Add", exact: true })
             .click()
         await expect(
-            boltzCard.getByRole("button", { name: "Added", exact: true }),
+            tapnobCard.getByRole("button", { name: "Added", exact: true }),
         ).toBeVisible()
 
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(
@@ -61,12 +61,12 @@ test.describe("Fedi Mode - Install Flow", () => {
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
-        const boltzCard = catalogPage.getMiniAppCard("Boltz")
-        await boltzCard
+        const tapnobCard = catalogPage.getMiniAppCard("Tapnob")
+        await tapnobCard
             .getByRole("button", { name: "Add", exact: true })
             .click()
         await expect(
-            boltzCard.getByRole("button", { name: "Added", exact: true }),
+            tapnobCard.getByRole("button", { name: "Added", exact: true }),
         ).toBeVisible()
 
         const ppqCard = catalogPage.getMiniAppCard("PPQ")
@@ -83,12 +83,12 @@ test.describe("Fedi Mode - Install Flow", () => {
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
-        const boltzCard = catalogPage.getMiniAppCard("Boltz")
-        await boltzCard
+        const tapnobCard = catalogPage.getMiniAppCard("Tapnob")
+        await tapnobCard
             .getByRole("button", { name: "Add", exact: true })
             .click()
         await expect(
-            boltzCard.getByRole("button", { name: "Added", exact: true }),
+            tapnobCard.getByRole("button", { name: "Added", exact: true }),
         ).toBeVisible()
 
         const ppqCard = catalogPage.getMiniAppCard("PPQ")
@@ -98,7 +98,7 @@ test.describe("Fedi Mode - Install Flow", () => {
         ).toBeVisible()
 
         await expect(
-            boltzCard.getByRole("button", { name: "Added", exact: true }),
+            tapnobCard.getByRole("button", { name: "Added", exact: true }),
         ).toBeVisible()
     })
 
