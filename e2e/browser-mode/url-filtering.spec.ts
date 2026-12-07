@@ -11,11 +11,11 @@ test.describe("Browser Mode - URL-based Filtering", () => {
         catalogPage,
     }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.getSearchInput().fill("Boltz")
+        await catalogPage.getSearchInput().fill("Tapnob")
 
         // Wait for the 500ms debounce to update the URL
-        await expect(page).toHaveURL(/[?&]search=Boltz/, { timeout: 15_000 })
-        expect(page.url()).toContain("search=Boltz")
+        await expect(page).toHaveURL(/[?&]search=Tapnob/, { timeout: 15_000 })
+        expect(page.url()).toContain("search=Tapnob")
     })
 
     test("category filter updates URL", async ({ page, catalogPage }) => {
@@ -46,11 +46,11 @@ test.describe("Browser Mode - URL-based Filtering", () => {
         page,
         catalogPage,
     }) => {
-        await page.goto("/?search=Boltz", { waitUntil: "domcontentloaded" })
+        await page.goto("/?search=Tapnob", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
         await expect(catalogPage.getFilteredResultsHeading()).toBeVisible()
-        await expect(catalogPage.getSearchInput()).toHaveValue("Boltz")
+        await expect(catalogPage.getSearchInput()).toHaveValue("Tapnob")
     })
 
     test("navigating to URL with category param shows filtered results", async ({
@@ -145,7 +145,7 @@ test.describe("Browser Mode - URL-based Filtering", () => {
         page,
         catalogPage,
     }) => {
-        await page.goto("/?search=Boltz", { waitUntil: "domcontentloaded" })
+        await page.goto("/?search=Tapnob", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
         await catalogPage.getSearchInput().fill("")

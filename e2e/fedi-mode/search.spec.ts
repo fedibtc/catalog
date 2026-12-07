@@ -11,7 +11,7 @@ test.describe("Fedi Mode - Search", () => {
         catalogPage,
     }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.getSearchInput().fill("Boltz")
+        await catalogPage.getSearchInput().fill("Tapnob")
         await expect(catalogPage.getFilteredResultsHeading()).toBeVisible()
 
         await expect(
@@ -42,12 +42,12 @@ test.describe("Fedi Mode - Search", () => {
         catalogPage,
     }) => {
         await injectFediMock(page, {
-            installedApps: [{ url: "https://boltz.exchange/" }],
+            installedApps: [{ url: "https://www.tapnob.com/fedi" }],
         })
         await page.goto("/", { waitUntil: "domcontentloaded" })
         await catalogPage.waitForCatalogReady()
 
-        await catalogPage.getSearchInput().fill("Boltz")
+        await catalogPage.getSearchInput().fill("Tapnob")
         await expect(catalogPage.getFilteredResultsHeading()).toBeVisible()
 
         const addedButton = page
