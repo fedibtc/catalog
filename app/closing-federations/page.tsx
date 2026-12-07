@@ -7,9 +7,9 @@ export const metadata: Metadata = {
     description: "Open a closing federation in Fedi to move your money out",
 }
 
-// re-render hourly so a federation drops off once its end time passes:
-// the app no longer lets anyone join it then
-export const revalidate = 3600
+// render on each request, so a federation drops off as soon as its end time
+// passes: the app no longer lets anyone join it then
+export const dynamic = "force-dynamic"
 
 // the federations that can still be joined, soonest closing first
 function joinableFederations() {
