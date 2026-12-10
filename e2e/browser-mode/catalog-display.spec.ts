@@ -1,3 +1,4 @@
+import newMods from "../../newMods.json"
 import { expect, test } from "../fixtures/base"
 import { miniAppGroupTestId } from "../helpers/test-ids"
 
@@ -15,7 +16,7 @@ test.describe("Browser Mode - Page Load & Layout", () => {
         const newSection = catalogPage.getMiniAppGroup("New")
         await expect(newSection).toBeVisible()
         await expect(newSection.locator("[data-testid$='-icon']")).toHaveCount(
-            6,
+            newMods.newModIds.length,
         )
     })
 
