@@ -11,56 +11,56 @@ test.describe("Browser Mode - Details Modal", () => {
     }) => {
         await catalogPage.waitForCatalogReady()
 
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(dialog).toBeVisible()
-        await expect(dialog.getByText("Boltz", { exact: true })).toBeVisible()
+        await expect(dialog.getByText("Tapnob", { exact: true })).toBeVisible()
         await expect(
-            dialog.getByText("Swap between different Bitcoin layers"),
+            dialog.getByText("Buy Bitcoin and convert Lightning payments"),
         ).toBeVisible()
-        await expect(dialog.locator("img[alt='Boltz']")).toBeVisible()
+        await expect(dialog.locator("img[alt='Tapnob']")).toBeVisible()
         await expect(dialog.locator("img[width='96']")).toBeVisible()
         await expect(
-            dialog.getByText("https://boltz.exchange/", { exact: true }),
+            dialog.getByText("https://www.tapnob.com/fedi", { exact: true }),
         ).toBeVisible()
     })
 
     test("QR code button shows QR view", async ({ catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await dialog
-            .getByTestId(`${miniAppTestId("Boltz")}-details-qr-open`)
+            .getByTestId(`${miniAppTestId("Tapnob")}-details-qr-open`)
             .click()
 
         await expect(
-            dialog.getByTestId(`${miniAppTestId("Boltz")}-details-qr-view`),
+            dialog.getByTestId(`${miniAppTestId("Tapnob")}-details-qr-view`),
         ).toBeVisible()
     })
 
     test("close QR returns to details", async ({ catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await dialog
-            .getByTestId(`${miniAppTestId("Boltz")}-details-qr-open`)
+            .getByTestId(`${miniAppTestId("Tapnob")}-details-qr-open`)
             .click()
 
         await dialog
-            .getByTestId(`${miniAppTestId("Boltz")}-details-qr-close`)
+            .getByTestId(`${miniAppTestId("Tapnob")}-details-qr-close`)
             .click()
 
         await expect(
-            dialog.getByText("https://boltz.exchange/", { exact: true }),
+            dialog.getByText("https://www.tapnob.com/fedi", { exact: true }),
         ).toBeVisible()
     })
 
     test("category badge displayed", async ({ catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(dialog.getByText("Category")).toBeVisible()
@@ -80,17 +80,14 @@ test.describe("Browser Mode - Details Modal", () => {
         catalogPage,
     }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(dialog.getByText("Privacy policy")).toBeVisible()
         const link = dialog.getByTestId(
-            `${miniAppTestId("Boltz")}-details-privacy-policy`,
+            `${miniAppTestId("Tapnob")}-details-privacy-policy`,
         )
-        await expect(link).toHaveAttribute(
-            "href",
-            "https://boltz.exchange/privacy",
-        )
+        await expect(link).toHaveAttribute("href", "https://tapnob.com/privacy")
         await expect(link).toHaveAttribute("target", "_blank")
     })
 
@@ -127,7 +124,7 @@ test.describe("Browser Mode - Details Modal", () => {
 
     test("X button closes the dialog", async ({ page, catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(dialog).toBeVisible()
@@ -138,11 +135,11 @@ test.describe("Browser Mode - Details Modal", () => {
 
     test("copy URL in details shows toast", async ({ page, catalogPage }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await dialog
-            .getByTestId(`${miniAppTestId("Boltz")}-details-copy`)
+            .getByTestId(`${miniAppTestId("Tapnob")}-details-copy`)
             .click()
 
         await expect(
@@ -154,7 +151,7 @@ test.describe("Browser Mode - Details Modal", () => {
         catalogPage,
     }) => {
         await catalogPage.waitForCatalogReady()
-        await catalogPage.clickMiniAppCard("Boltz")
+        await catalogPage.clickMiniAppCard("Tapnob")
 
         const dialog = catalogPage.getDetailsDialog()
         await expect(
