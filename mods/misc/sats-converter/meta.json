@@ -3,5 +3,6 @@
   "id": "sats-converter",
   "url": "https://satsconverter.io",
   "iconUrl": "/satsconverter.png",
-  "description": "Convert sats to other currencies"
+  "description": "Convert sats to other currencies",
+  "dateAdded": "2025-04-23"
 }

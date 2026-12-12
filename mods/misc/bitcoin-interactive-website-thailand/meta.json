@@ -6,5 +6,6 @@
     "description": "Interactive Bitcoin-only education — learn, simulate, self-custody for Thai.",
     "extendedDescription": "A self-directed, Bitcoin-only learning platform covering protocol fundamentals, cryptography, and market tools — from Bitcoin 101 and mining simulators to BIP-39, HD wallets, ECDSA, and the Lightning Network. Includes practical modules for trading position sizing, loan/DCA planning, and self-custody security. Currently available in Thai.",
     "supportedCountryCodes": [],
-    "keywords": []
+    "keywords": [],
+    "dateAdded": "2026-08-14"
 }
