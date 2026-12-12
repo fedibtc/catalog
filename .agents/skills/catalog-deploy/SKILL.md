@@ -16,6 +16,7 @@ Two branches. `master` is the source of truth and deploys to the Vercel `staging
 
 - one PR per mod into master, from a branch off master. never open a second PR into vercel/production
 - the mod lives at `mods/<category>/<id>/meta.json` and must pass the zod schema in `app/lib/schemas.ts`. a mod that fails the schema is silently dropped from the catalog, so check the Vercel preview of the PR before asking for review
+- `dateAdded` is required: the day the mod enters the catalog, `YYYY-MM-DD`, usually the day you open the PR. the app lists the catalog newest first by it, and `/catalog.json` serves it. keep it when you change a mod later. a mod without it fails the schema and the `catalog-json` e2e spec
 - `iconUrl` is a url on the mod's own site. do not copy the image into this repo. pick one a browser can embed from another origin, a favicon or apple touch icon usually works, and check it renders on the Vercel preview. a host that blocks cross-origin embeds with `cross-origin-resource-policy` serves the file fine to curl and still shows a blank card, so trust the preview over a status code
 - a PR that adds a mod has its icon loaded in a browser from another origin, so a url only that mod's own site can display fails the PR. every icon is checked the same way on a weekly schedule, and a broken one opens an issue naming the mod, to fix its url or take the mod out
 - `newMods.json` is a sliding window of six ids, oldest first. drop the first entry and append the new id. sibling PRs cut from the same base all conflict on this file, so merge them in the order they were opened and merge master into the next one after each merge
@@ -34,6 +35,7 @@ The Fedi Mini Apps dashboard opens a PR from a branch on this repo when an app's
 
 - the dashboard also opens a twin titled `feat: add <Name> (production)` from `add-mod-<id>-prod` into vercel/production. close it with a comment that links the master PR. the mod reaches production with the next deploy
 - compare the countries row in the body with `supportedCountryCodes`. the codes are the ISO 3166 alpha-2 codes in `app/lib/countries.ts`, such as `MW` for Malawi. an empty list files the app under Global, so it is missing when someone filters by its country or region. fill the codes in on the PR branch
+- the dashboard does not write `dateAdded`. add it to the `meta.json` on the PR branch, set to the day the PR was opened, before merging. without it the mod is dropped and the `e2e` check fails on the mod count
 - check the icon on the Vercel preview as for any add, and merge sibling PRs in the order they were opened
 
 ## Deploying to production
