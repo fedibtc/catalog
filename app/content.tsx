@@ -11,8 +11,8 @@ import CatalogItem from "./components/item"
 import MiniAppGroup from "./components/miniAppGroup"
 import { useViewport } from "./components/viewport-provider"
 import { useMiniAppsFilterURLState } from "./hooks/useMiniAppsFilterURLState"
+import { GroupContent } from "./lib/loadMods"
 import { Mod } from "./lib/schemas"
-import { GroupContent } from "./page"
 
 export default function PageContent({
     groups,

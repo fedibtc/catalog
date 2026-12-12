@@ -27,9 +27,16 @@ Mods are data about the site, the mod must be in a section directory in the `mod
   "id": "randomID", //normally lowercase one word of the site
   "url": "https://example.com", //link to site
   "iconUrl": "http://example.com/favicon.ico", // normally /favicon.ico or a square png/jpeg
-  "description": "Short description of the mod."
+  "description": "Short description of the mod.",
+  "dateAdded": "2026-12-12" // the day the mod enters the catalog, YYYY-MM-DD
 }
 ```
+
+`dateAdded` is required: the Fedi app lists the catalog newest first by it.
+
+## catalog.json
+
+`/catalog.json` serves every mod as data, built at deploy time from `mods/` by `app/catalog.json/route.ts`. The Fedi app's Mini Apps tab reads it from `catalog.fedi.xyz` (Nightly reads the staging deployment), so a change to its fields is a change to the app's input: add fields freely, and keep `version: 1` fields as they are.
 
 ## Creating a PR
 

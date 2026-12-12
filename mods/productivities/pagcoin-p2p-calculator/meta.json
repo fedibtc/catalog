@@ -6,5 +6,6 @@
     "description": "Convert currencies and calculate how much to send in a P2P transaction.",
     "extendedDescription": "PagCoin is a Bitcoin platform available in Portuguese, English, and Spanish, offering tools to enable users to calculate costs related to P2P transactions and convert currencies (BTC, Real, Dollar, Euro, Sats) to facilitate the user experience within the ecosystem.",
     "supportedCountryCodes": [],
-    "keywords": []
+    "keywords": [],
+    "dateAdded": "2026-10-07"
 }
