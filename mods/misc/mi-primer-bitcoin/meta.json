@@ -1,8 +1,8 @@
 {
-  "name": "Mi Primer Bitcoin",
+  "name": "My First Bitcoin",
   "id": "mi-primer-bitcoin",
   "url": "https://myfirstbitcoin.io/bd-2024/",
-  "iconUrl": "https://myfirstbitcoin.io/wp-content/uploads/2024/06/cropped-My-First-Bitcoin-Logo-1-1-180x180.png",
+  "iconUrl": "https://raw.githubusercontent.com/MyFirstBitcoin/mfb-brand/main/Logo%20%26%20Logo%20Animation/logo/mfb_logo_purple.png",
   "description": "Open-source educational materials about Bitcoin.",
   "privacyPolicyUrl": "https://edu.myfirstbitcoin.io/privacy"
 }
