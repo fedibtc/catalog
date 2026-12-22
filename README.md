@@ -59,3 +59,7 @@ git push
 ```
 
 Open a PR to the upstream repo
+
+## Deploys
+
+Every change merged to `master` is deployed to production at https://catalog.fedi.xyz.
