@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "fs"
+import { existsSync, readFileSync, readdirSync } from "fs"
 import path from "path"
 import { CategoryCode } from "./categories"
 import { Mod, ModGroup, groupSchema, modSchema } from "./schemas"
@@ -9,45 +9,37 @@ export interface GroupContent {
     mods: Array<Mod>
 }
 
-/** Reads every section in `mods/`, ordered by its `order`. */
+function parseFile<T>(file: string, parse: (json: unknown) => T): T {
+    try {
+        return parse(JSON.parse(readFileSync(file, "utf8")))
+    } catch (error) {
+        throw new Error(`${file} is not valid`, { cause: error })
+    }
+}
+
+/** Folders in `parent` that have a `meta.json`. */
+function foldersIn(parent: string): Array<string> {
+    return readdirSync(parent).filter((name) =>
+        existsSync(path.join(parent, name, "meta.json")),
+    )
+}
+
+/**
+ * Reads every section in `mods/`, ordered by its `order`. A `meta.json` that
+ * does not fit the schema fails the build, so no mini app drops out unnoticed.
+ */
 export function loadGroups(): Array<GroupContent> {
-    const groups = readdirSync("mods")
-        .map((dir) => {
-            try {
-                const meta = JSON.parse(
-                    readFileSync(path.join("mods", dir, "meta.json"), "utf8"),
-                )
-
-                const mods = readdirSync(path.join("mods", dir)).map((mod) => {
-                    try {
-                        const meta = JSON.parse(
-                            readFileSync(
-                                path.join("mods", dir, mod, "meta.json"),
-                                "utf8",
-                            ),
-                        )
-
-                        return modSchema.parse({
-                            ...meta,
-                            categoryCode: dir,
-                        })
-                    } catch {
-                        return null
-                    }
-                })
-
-                return {
-                    meta: groupSchema.parse(meta),
-                    code: dir as CategoryCode,
-                    mods: mods.filter(Boolean) as Array<Mod>,
-                }
-            } catch {
-                return null
-            }
-        })
-        .filter(Boolean) as Array<GroupContent>
-
-    groups.sort((a, b) => a.meta.order - b.meta.order)
-
-    return groups
+    return foldersIn("mods")
+        .map((dir) => ({
+            meta: parseFile(path.join("mods", dir, "meta.json"), (json) =>
+                groupSchema.parse(json),
+            ),
+            code: dir as CategoryCode,
+            mods: foldersIn(path.join("mods", dir)).map((mod) =>
+                parseFile(path.join("mods", dir, mod, "meta.json"), (json) =>
+                    modSchema.parse({ ...(json as object), categoryCode: dir }),
+                ),
+            ),
+        }))
+        .sort((a, b) => a.meta.order - b.meta.order)
 }
