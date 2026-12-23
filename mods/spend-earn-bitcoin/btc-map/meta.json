@@ -4,5 +4,6 @@
   "url": "https://btcmap.org/map",
   "iconUrl": "https://btcmap.org/images/logo.svg",
   "description": "Locate merchants in your area that accept payment in bitcoin.",
-  "privacyPolicyUrl": "https://btcmap.org/privacy-policy"
+  "privacyPolicyUrl": "https://btcmap.org/privacy-policy",
+  "dateAdded": "2024-08-09"
 }

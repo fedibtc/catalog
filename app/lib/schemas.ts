@@ -20,6 +20,8 @@ export const modSchema = z.object({
     categoryCode: z.enum(categoryCodes),
     supportedCountryCodes: z.array(z.enum(countryCodes)).optional().default([]),
     keywords: z.array(z.string()).optional().default([]),
+    // the day the mini app entered the catalog, YYYY-MM-DD
+    dateAdded: z.string().date(),
 })
 
 export type Mod = z.infer<typeof modSchema>
