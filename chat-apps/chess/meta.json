@@ -1,0 +1,43 @@
+{
+    "id": "chess",
+    "name": {
+        "en": "Chess",
+        "am": "ቼዝ",
+        "ar": "الشطرنج",
+        "ara": "Shataranj",
+        "es": "Ajedrez",
+        "fr": "Échecs",
+        "id": "Catur",
+        "my": "စစ်တုရင်",
+        "pt": "Xadrez",
+        "rn": "Chess",
+        "rw": "Chess",
+        "so": "Shatranj",
+        "sw": "Sataranji",
+        "th": "หมากรุกสากล",
+        "tl": "Chess",
+        "uk": "Шахи"
+    },
+    "about": {
+        "en": "For 2 players. There is no clock, so take your time.",
+        "am": "ለ2 ተጫዋቾች። ሰዓት አይቆጠርም፣ ስለዚህ ጊዜ ወስደው ይጫወቱ።",
+        "ar": "للاعبَين اثنين. لا توجد ساعة، فخذ وقتك.",
+        "ara": "Le nas 2. Mafi saa, alabu be raha taki.",
+        "es": "Para 2 jugadores. No hay reloj, así que tómate tu tiempo.",
+        "fr": "Pour 2 joueurs. Il n'y a pas de pendule, alors prenez votre temps.",
+        "id": "Untuk 2 pemain. Tidak ada batas waktu, jadi santai saja.",
+        "my": "ကစားသူ ၂ ဦးအတွက်။ အချိန်ကန့်သတ်ချက် မရှိသဖြင့် အေးအေးဆေးဆေး ကစားပါ။",
+        "pt": "Para 2 jogadores. Não há relógio, então jogue com calma.",
+        "rn": "Ni urukino rw'abantu 2. Nta saha ibarwa, fata umwanya wawe.",
+        "rw": "Ni umukino w'abantu 2. Nta gihe kibarwa, fata umwanya wawe.",
+        "so": "2 ciyaartoy. Saacad ma jirto, ee waqtigaaga qaado.",
+        "sw": "Kwa wachezaji 2. Hakuna saa, kwa hivyo usiwe na haraka.",
+        "th": "สำหรับผู้เล่น 2 คน ไม่จับเวลา ค่อย ๆ คิดได้เลย",
+        "tl": "Para sa 2 manlalaro. Walang orasan, kaya huwag magmadali.",
+        "uk": "Для 2 гравців. Годинника немає, тож не поспішайте."
+    },
+    "format": "script-2",
+    "versions": [
+        "802633cdb0761f50c8bdfb1ef741a9d87b683b5c7ca049d69b8a8c10fe7f36ca"
+    ]
+}

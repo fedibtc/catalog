@@ -50,6 +50,8 @@ bun run chat-apps:build whiteboard  # after every change
 
 The build writes `public/chat-apps/<sha256 of the file>.js` and puts the hash first in `versions`. Commit both. A chat that uses an app stays on its version, so keep the old files. To withdraw a version, take its hash out of `versions`.
 
+`format` in `meta.json` says what an app needs of Fedi: `script-1` finds `webxdc.fedi` with the language, names and limits, and `script-2` also `starter`, `setup` and `removed`. A Fedi app that doesn't know a format leaves the app out. For Marbles, Chess and Go, keep the last hash in `versions` last: matches from when these came with Fedi name no version, and open with it.
+
 The icon is `public/chat-apps/<id>.png`: 192 x 192, under 20 KB, a white symbol on a plain colour that fills the square. `icon.svg` is its source.
 
 `/chat-apps.json` serves the apps to the Fedi app, checked and built at deploy time by `app/chat-apps.json/route.ts`. As with `catalog.json`, add fields freely and keep `version: 1` fields as they are.

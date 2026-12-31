@@ -8,6 +8,12 @@ export interface Webxdc {
     fedi?: {
         language: string
         names: Record<string, string>
+        /** Who started the app in the chat. */
+        starter: string
+        /** What it was started with: comes from the chat and can be anything. */
+        setup: unknown
+        /** Who was removed from the app: nothing more comes from them. */
+        removed: Array<string>
         /** No more updates fit. */
         isFull: boolean
         onChange(listener: () => void): void

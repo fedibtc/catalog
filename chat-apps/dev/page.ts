@@ -38,6 +38,9 @@ function phone(self: { id: string; name: string }, options: Options) {
     const fedi = {
         language: options.language ?? "en",
         names: {} as Record<string, string>,
+        starter: options.people?.[0].id ?? "",
+        setup: {},
+        removed: [] as Array<string>,
         isFull: false,
         onChange: (listener: () => void) => (onChange = listener),
         onRestart: (listener: () => void) => (onRestart = listener),
@@ -64,6 +67,7 @@ function phone(self: { id: string; name: string }, options: Options) {
         if (data.restart) onRestart()
         for (const update of data.updates) onUpdate(update)
         fedi.isFull = data.isFull
+        fedi.removed = data.removed
         onChange()
     })
     parent.postMessage({ from: self.id, isReady: true }, "*")
@@ -80,6 +84,7 @@ function chat(options: Required<Options>) {
     const seen = new Map<string, number>()
     const sending = new Map<string, Promise<void>>()
     const pending = new Map<string, Sent | null>()
+    const removed: Array<string> = []
     const wait = () => Math.random() * options.delay
     const frameOf = (id: string) =>
         document.getElementById(id) as HTMLIFrameElement
@@ -94,7 +99,7 @@ function chat(options: Required<Options>) {
         }))
         const isFull = log.length >= options.limit
         frameOf(id).contentWindow?.postMessage(
-            { updates, isFull, restart },
+            { updates, isFull, restart, removed },
             "*",
         )
     }
@@ -137,6 +142,11 @@ function chat(options: Required<Options>) {
                 frameOf(id).remove()
                 const last = pending.get(id)
                 if (last) add(id, last)
+            },
+            /** Takes somebody out of the app, but not out of the chat. */
+            remove(id: string) {
+                removed.push(id)
+                for (const person of options.people) deliver(person.id)
             },
             /** Updates that were there before, or that arrived late. */
             insert(at: number, sent: Array<Sent>) {
