@@ -1,0 +1,43 @@
+{
+    "id": "marbles",
+    "name": {
+        "en": "Marbles",
+        "am": "ብይ",
+        "ar": "البلي",
+        "ara": "Bili",
+        "es": "Canicas",
+        "fr": "Billes",
+        "id": "Kelereng",
+        "my": "ဂေါ်လီ",
+        "pt": "Bolinhas de gude",
+        "rn": "Amabiye",
+        "rw": "Amabiye",
+        "so": "Kubbado dhalo",
+        "sw": "Gololi",
+        "th": "ลูกแก้ว",
+        "tl": "Holen",
+        "uk": "Кульки"
+    },
+    "about": {
+        "en": "For 2 players. Flick marbles out of the ring.",
+        "am": "ለ2 ተጫዋቾች። ብዮችን ከክቡ ያስወጡ።",
+        "ar": "للاعبَين اثنين. انقر الكرات بإصبعك لإخراجها من الحلقة.",
+        "ara": "Le nas 2. Dugu bili ashan maragu min daira.",
+        "es": "Para 2 jugadores. Lanza las canicas fuera del círculo.",
+        "fr": "Pour 2 joueurs. Faites sortir les billes du cercle.",
+        "id": "Untuk 2 pemain. Sentil kelereng keluar dari lingkaran.",
+        "my": "ကစားသူ ၂ ဦးအတွက်။ ဂေါ်လီများကို စက်ဝိုင်းထဲမှ တောက်ထုတ်ပါ။",
+        "pt": "Para 2 jogadores. Lance as bolinhas para fora do círculo.",
+        "rn": "Ni urukino rw'abantu 2. Sunika amabiye ave mu muzingi.",
+        "rw": "Ni umukino w'abantu 2. Sunika amabiye asohoke mu ruziga.",
+        "so": "2 ciyaartoy. Kubbadaha farta ku tuur si ay goobada uga baxaan.",
+        "sw": "Kwa wachezaji 2. Piga gololi zitoke nje ya duara.",
+        "th": "สำหรับผู้เล่น 2 คน ดีดลูกแก้วให้ออกจากวง",
+        "tl": "Para sa 2 manlalaro. Pitikin ang mga holen palabas ng bilog.",
+        "uk": "Для 2 гравців. Вибивайте кульки з кола."
+    },
+    "format": "script-2",
+    "versions": [
+        "4c66b2e06673975e3fe98f313160b27058a9af3e73977f5ce2274177c6e6c356"
+    ]
+}

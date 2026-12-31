@@ -20,6 +20,9 @@ const chatAppSchema = z
         id: z.string().regex(/^[a-z0-9-]+$/),
         name: textSchema,
         about: textSchema,
+        // what the app needs of Fedi: script-2 adds `starter`, `setup` and
+        // `removed` to `webxdc.fedi`. Fedi leaves out what it doesn't know.
+        format: z.enum(["script-1", "script-2"]),
         // SHA-256 of the files in public/chat-apps, the newest first
         versions: z.array(z.string().regex(/^[0-9a-f]{64}$/)),
     })
@@ -44,12 +47,12 @@ export function checkScript(script: Buffer) {
         throw new Error("The script contains </script or <!--")
 }
 
-function readVersion(sha256: string) {
+function readVersion(sha256: string, format: string) {
     const script = readFileSync(scriptFile(sha256))
     if (hashOf(script) !== sha256)
         throw new Error(`${scriptFile(sha256)} doesn't match its hash`)
     checkScript(script)
-    return { sha256, size: script.length, format: "script-1" }
+    return { sha256, size: script.length, format }
 }
 
 function checkIcon(file: string) {
@@ -69,7 +72,7 @@ function checkIcon(file: string) {
 /** Every chat app with its versions. Whatever is wrong fails the build. */
 export function loadChatApps() {
     return foldersIn(SOURCE).map((folder) => {
-        const { id, name, about, versions } = readMeta(folder)
+        const { id, name, about, format, versions } = readMeta(folder)
         if (id !== folder)
             throw new Error(`${metaFile(folder)} has the id "${id}"`)
         checkIcon(path.join(SERVED, `${id}.png`))
@@ -78,7 +81,7 @@ export function loadChatApps() {
             name,
             about,
             iconUrl: `/chat-apps/${id}.png`,
-            versions: versions.map(readVersion),
+            versions: versions.map((sha256) => readVersion(sha256, format)),
         }
     })
 }

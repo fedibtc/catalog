@@ -1,0 +1,82 @@
+{
+    "en": {
+        "marbles": "{{more}} marbles to {{fewer}}",
+        "marbles-ring": "Ring with marbles",
+        "pull-marble": "Your turn. Pull a marble back, then let go"
+    },
+    "am": {
+        "marbles": "ብይ: {{more}} ለ {{fewer}}",
+        "marbles-ring": "ብዮች ያሉበት ክብ",
+        "pull-marble": "የእርስዎ ተራ። ብይ ወደ ኋላ ይሳቡ፣ ከዚያ ይልቀቁ"
+    },
+    "ar": {
+        "marbles": "الكرات: {{more}} مقابل {{fewer}}",
+        "marbles-ring": "حلقة بها كرات",
+        "pull-marble": "دورك. اسحب كرة إلى الخلف ثم أفلتها"
+    },
+    "ara": {
+        "marbles": "Bili: {{more}} le {{fewer}}",
+        "marbles-ring": "Daira ma bili",
+        "pull-marble": "Dor taki. Juru bili le wara, wa bad kede sibu"
+    },
+    "es": {
+        "marbles": "Canicas: {{more}} a {{fewer}}",
+        "marbles-ring": "Círculo con canicas",
+        "pull-marble": "Tu turno. Arrastra una canica hacia atrás y suéltala"
+    },
+    "fr": {
+        "marbles": "Billes : {{more}} à {{fewer}}",
+        "marbles-ring": "Cercle avec des billes",
+        "pull-marble": "À vous de jouer. Tirez une bille en arrière, puis relâchez"
+    },
+    "id": {
+        "marbles": "Kelereng: {{more}} banding {{fewer}}",
+        "marbles-ring": "Lingkaran berisi kelereng",
+        "pull-marble": "Giliranmu. Tarik kelereng ke belakang, lalu lepaskan"
+    },
+    "my": {
+        "marbles": "ဂေါ်လီ: {{more}} နှင့် {{fewer}}",
+        "marbles-ring": "ဂေါ်လီများပါသော စက်ဝိုင်း",
+        "pull-marble": "သင့်အလှည့်။ ဂေါ်လီတစ်လုံးကို နောက်သို့ ဆွဲပြီး လွှတ်လိုက်ပါ"
+    },
+    "pt": {
+        "marbles": "Bolinhas: {{more}} a {{fewer}}",
+        "marbles-ring": "Círculo com bolinhas de gude",
+        "pull-marble": "Sua vez. Puxe uma bolinha para trás e solte"
+    },
+    "rn": {
+        "marbles": "Amabiye: {{more}} kuri {{fewer}}",
+        "marbles-ring": "Umuzingi urimwo amabiye",
+        "pull-marble": "Ubu ni wewe ukina. Kwegera ibiye inyuma, hanyuma urekure"
+    },
+    "rw": {
+        "marbles": "Amabiye: {{more}} kuri {{fewer}}",
+        "marbles-ring": "Uruziga rurimo amabiye",
+        "pull-marble": "Ni wowe utahiwe. Kurura ibiye inyuma, hanyuma urekure"
+    },
+    "so": {
+        "marbles": "Kubbado: {{more}} iyo {{fewer}}",
+        "marbles-ring": "Goobo kubbado leh",
+        "pull-marble": "Waa doorkaaga. Kubbad dib u jiid, kadibna sii daa"
+    },
+    "sw": {
+        "marbles": "Gololi: {{more}} kwa {{fewer}}",
+        "marbles-ring": "Duara lenye gololi",
+        "pull-marble": "Zamu yako. Vuta gololi nyuma, kisha uachilie"
+    },
+    "th": {
+        "marbles": "ลูกแก้ว: {{more}} ต่อ {{fewer}}",
+        "marbles-ring": "วงที่มีลูกแก้ว",
+        "pull-marble": "ตาคุณแล้ว ดึงลูกแก้วไปด้านหลังแล้วปล่อย"
+    },
+    "tl": {
+        "marbles": "Mga holen: {{more}} laban sa {{fewer}}",
+        "marbles-ring": "Bilog na may mga holen",
+        "pull-marble": "Turn mo na. Hilahin paatras ang isang holen, saka bitawan"
+    },
+    "uk": {
+        "marbles": "Кульки: {{more}} проти {{fewer}}",
+        "marbles-ring": "Коло з кульками",
+        "pull-marble": "Ваш хід. Відтягніть кульку назад і відпустіть"
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "id": "go",
+    "name": {
+        "en": "Go",
+        "am": "ጎ",
+        "ar": "غو",
+        "ara": "Go",
+        "es": "Go",
+        "fr": "Go",
+        "id": "Go",
+        "my": "Go",
+        "pt": "Go",
+        "rn": "Go",
+        "rw": "Go",
+        "so": "Go",
+        "sw": "Go",
+        "th": "โกะ",
+        "tl": "Go",
+        "uk": "Го"
+    },
+    "about": {
+        "en": "For 2 players, on a small, medium or full board.",
+        "am": "ለ2 ተጫዋቾች፣ በትንሽ፣ በመካከለኛ ወይም በሙሉ ሰሌዳ ላይ።",
+        "ar": "للاعبَين اثنين، على لوحة صغيرة أو متوسطة أو كاملة.",
+        "ara": "Le nas 2, fi loh sugeir, wasat wele kamil.",
+        "es": "Para 2 jugadores, en un tablero pequeño, mediano o grande.",
+        "fr": "Pour 2 joueurs, sur un petit, moyen ou grand plateau.",
+        "id": "Untuk 2 pemain, di papan kecil, sedang, atau penuh.",
+        "my": "ကစားသူ ၂ ဦးအတွက်၊ အသေး၊ အလတ် သို့မဟုတ် အပြည့် ဘုတ်ပေါ်တွင်။",
+        "pt": "Para 2 jogadores, em um tabuleiro pequeno, médio ou grande.",
+        "rn": "Ni urukino rw'abantu 2, ku kibaho gitoyi, co hagati canke cuzuye.",
+        "rw": "Ni umukino w'abantu 2, ku kibaho gito, giciriritse cyangwa cyuzuye.",
+        "so": "2 ciyaartoy, loox yar, dhexdhexaad ama buuxa.",
+        "sw": "Kwa wachezaji 2, kwenye ubao mdogo, wa wastani au kamili.",
+        "th": "สำหรับผู้เล่น 2 คน บนกระดานเล็ก กลาง หรือเต็มขนาด",
+        "tl": "Para sa 2 manlalaro, sa maliit, katamtaman, o buong board.",
+        "uk": "Для 2 гравців, на малій, середній або повній дошці."
+    },
+    "format": "script-2",
+    "versions": [
+        "6cbf11a1bc2779f81a2c7bcf5f922c55ec7eb0cc47f7070ce07c09f901158c2b"
+    ]
+}

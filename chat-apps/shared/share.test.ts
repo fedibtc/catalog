@@ -11,6 +11,9 @@ function makeChat(isPlain = false) {
     const fedi: Webxdc["fedi"] = {
         language: "en",
         names: { luis: "Luis" },
+        starter: "ana",
+        setup: {},
+        removed: [],
         isFull: false,
         onChange: () => undefined,
         onRestart: (forget) => (restart = forget),

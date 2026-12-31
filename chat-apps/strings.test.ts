@@ -1,6 +1,13 @@
 import { expect, test } from "bun:test"
+import chess from "./chess/meta.json"
+import chessStrings from "./chess/strings.json"
+import go from "./go/meta.json"
+import goStrings from "./go/strings.json"
 import list from "./list/meta.json"
 import listStrings from "./list/strings.json"
+import marbles from "./marbles/meta.json"
+import marblesStrings from "./marbles/strings.json"
+import tableStrings from "./shared/table-strings.json"
 import whiteboard from "./whiteboard/meta.json"
 import whiteboardStrings from "./whiteboard/strings.json"
 
@@ -11,6 +18,10 @@ const placeholders = (text: string) => (text.match(/{{\w+}}/g) ?? []).sort()
 test.each([
     ["list", list, listStrings],
     ["whiteboard", whiteboard, whiteboardStrings],
+    ["marbles", marbles, marblesStrings],
+    ["chess", chess, chessStrings],
+    ["go", go, goStrings],
+    ["every match", list, tableStrings],
 ])("%s has every text in every language", (_, { name, about }, strings) => {
     expect(Object.keys(name).sort()).toEqual(LANGUAGES)
     expect(Object.keys(about).sort()).toEqual(LANGUAGES)

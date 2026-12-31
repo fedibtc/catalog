@@ -21,7 +21,7 @@ async function openApp(page: Page, id: string, options: Options = {}) {
     await page.setViewportSize({ width: 1220, height: 640 })
     await page.goto("http://chat.test/")
     const phones = page.frames().slice(1)
-    for (const phone of phones) await phone.waitForSelector("button")
+    for (const phone of phones) await phone.waitForSelector("button, canvas")
     return { phones, errors }
 }
 
@@ -73,7 +73,7 @@ const isSame = (one: Buffer, other: Buffer) =>
     one.length === other.length &&
     one.every((value, at) => Math.abs(value - other[at]) < 64)
 
-test("chat-apps.json has both apps, and the files match", async ({
+test("chat-apps.json has every app, and the files match", async ({
     request,
 }) => {
     const response = await request.get("/chat-apps.json")
@@ -81,10 +81,13 @@ test("chat-apps.json has both apps, and the files match", async ({
     const { version, apps } = await response.json()
     expect(version).toBe(1)
     expect(apps.map(({ id }: { id: string }) => id).sort()).toEqual([
+        "chess",
+        "go",
         "list",
+        "marbles",
         "whiteboard",
     ])
-    for (const { name, about, iconUrl, versions } of apps) {
+    for (const { id, name, about, iconUrl, versions } of apps) {
         expect(name.en).toBeTruthy()
         expect(about.en).toBeTruthy()
         expect((await request.get(iconUrl)).ok()).toBe(true)
@@ -96,7 +99,9 @@ test("chat-apps.json has both apps, and the files match", async ({
             expect(createHash("sha256").update(script).digest("hex")).toBe(
                 sha256,
             )
-            expect(format).toBe("script-1")
+            expect(format).toBe(
+                ["list", "whiteboard"].includes(id) ? "script-1" : "script-2",
+            )
         }
     }
 })
@@ -347,4 +352,112 @@ test("a full board can only be looked at", async ({ page }) => {
         await expect(phone.getByText("This board is full.")).toBeVisible()
         await expect(phone.getByRole("button", { name: "Draw" })).toBeHidden()
     }
+})
+
+const square = (phone: Frame, name: string) =>
+    phone.getByRole("button", { name: new RegExp(`^${name}\\b`) })
+
+async function playChess(phone: Frame, from: string, to: string) {
+    await square(phone, from).click()
+    await square(phone, to).click()
+}
+
+test("two people play chess while a third one watches", async ({ page }) => {
+    const { phones, errors } = await openApp(page, "chess")
+    const [ana, luis, sofia] = phones
+    const card = page.locator("#summary")
+    await expect(ana.getByText("Waiting for")).toBeVisible()
+    await press(luis, "Play")
+    await expect(card).toHaveText("Ana's turn")
+    await expect(ana.getByText("Your turn")).toBeVisible()
+    // out of turn, and one who only watches
+    await playChess(luis, "e7", "e5")
+    await playChess(sofia, "e2", "e4")
+    await playChess(ana, "f2", "f3")
+    await expect(card).toHaveText("Luis's turn")
+    await expect(luis.getByText("Your turn")).toBeVisible()
+    await playChess(luis, "e7", "e5")
+    // "Your turn" can still be from before their own last move
+    await expect(square(ana, "e5")).toHaveAccessibleName("e5, Black, Pawn")
+    await expect(ana.getByText("Your turn")).toBeVisible()
+    await playChess(ana, "g2", "g4")
+    await expect(square(luis, "g4")).toHaveAccessibleName("g4, White, Pawn")
+    await expect(luis.getByText("Your turn")).toBeVisible()
+    await playChess(luis, "d8", "h4")
+    await expect(card).toHaveText("Luis won")
+    await expect(luis.getByText("You won. Checkmate.")).toBeVisible()
+    await expect(sofia.getByText("Luis won. Checkmate.")).toBeVisible()
+    await expect(sofia.getByRole("button", { name: "More" })).toBeHidden()
+
+    await press(ana, "Play again")
+    await expect(card).toHaveText("Luis's turn")
+    expect(errors).toEqual([])
+})
+
+test("a match ends when a player is removed", async ({ page }) => {
+    const { phones, errors } = await openApp(page, "chess")
+    const [ana, luis, sofia] = phones
+    await press(luis, "Play")
+    await expect(ana.getByText("Your turn")).toBeVisible()
+    await inChat(page, 'chat.remove("@sofia:chat")')
+    await playChess(ana, "e2", "e4")
+    await expect(luis.getByText("Your turn")).toBeVisible()
+    await inChat(page, 'chat.remove("@luis:chat")')
+    for (const phone of [ana, sofia]) {
+        await expect(phone.getByText("Luis was removed")).toBeVisible()
+        await expect(phone.getByRole("button", { name: "More" })).toBeHidden()
+    }
+    expect(errors).toEqual([])
+})
+
+test("go on the board that was chosen", async ({ page }) => {
+    const { phones, errors } = await openApp(page, "go")
+    const [ana, luis] = phones
+    await press(ana, "13 × 13")
+    await press(luis, "Play")
+    await expect(ana.getByText("Your turn")).toBeVisible()
+    for (const phone of phones)
+        await expect(
+            phone.getByRole("img", { name: "Go board" }),
+        ).toHaveAttribute("viewBox", "-1 -1 14 14")
+    await ana.getByRole("img", { name: "Go board" }).click()
+    await press(ana, "Play here")
+    await expect(page.locator("#summary")).toHaveText("Luis's turn")
+    await press(luis, "Pass")
+    await expect(ana.getByText("Luis passed. Your turn")).toBeVisible()
+    expect(errors).toEqual([])
+})
+
+test("a marble is flicked", async ({ page }) => {
+    const { phones, errors } = await openApp(page, "marbles")
+    const [ana, luis] = phones
+    await press(luis, "Play")
+    await expect(ana.getByText("Pull a marble back")).toBeVisible()
+    const ring = await ana.locator("canvas").boundingBox()
+    if (!ring) throw new Error("There is no ring")
+    const unit = Math.min(ring.width, ring.height) / 1120
+    const x = ring.x + ring.width / 2
+    const y = ring.y + ring.height / 2 + 200 * unit
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x, y + 250 * unit, { steps: 4 })
+    await page.mouse.up()
+    await expect(page.locator("#summary")).toHaveText("Luis's turn")
+    await expect(luis.getByText("Pull a marble back")).toBeVisible()
+    expect(errors).toEqual([])
+})
+
+test("a match without Fedi's extras is between the first two", async ({
+    page,
+}) => {
+    const { phones, errors } = await openApp(page, "chess", { isPlain: true })
+    const [ana, luis, sofia] = phones
+    await press(sofia, "Play")
+    await expect(sofia.getByText("Waiting for")).toBeVisible()
+    await press(ana, "Play")
+    await expect(luis.getByText("Sofia's turn")).toBeVisible()
+    await expect(sofia.getByText("Your turn")).toBeVisible()
+    await playChess(sofia, "e2", "e4")
+    await expect(ana.getByText("Your turn")).toBeVisible()
+    expect(errors).toEqual([])
 })
