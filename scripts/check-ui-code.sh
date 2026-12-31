@@ -64,4 +64,7 @@ else
     fi
 fi
 
+echo "Running the tests of the chat apps..."
+bun run chat-apps:test
+
 popd >/dev/null

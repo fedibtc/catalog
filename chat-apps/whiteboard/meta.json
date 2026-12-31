@@ -1,0 +1,42 @@
+{
+    "id": "whiteboard",
+    "name": {
+        "en": "Whiteboard",
+        "am": "ነጭ ሰሌዳ",
+        "ar": "سبورة",
+        "ara": "Sabura",
+        "es": "Pizarra",
+        "fr": "Tableau blanc",
+        "id": "Papan tulis",
+        "my": "ဝှိုက်ဘုတ်",
+        "pt": "Quadro branco",
+        "rn": "Urubaho rwera",
+        "rw": "Ikibaho cyera",
+        "so": "Sabuurad",
+        "sw": "Ubao mweupe",
+        "th": "กระดานไวท์บอร์ด",
+        "tl": "Whiteboard",
+        "uk": "Дошка"
+    },
+    "about": {
+        "en": "Draw and write together on one board",
+        "am": "በአንድ ሰሌዳ ላይ አብረው ይሳሉ እና ይጻፉ",
+        "ar": "ارسموا واكتبوا معًا على سبورة واحدة",
+        "ara": "Rasimu wa katibu sawa fi sabura wahid",
+        "es": "Dibujen y escriban juntos en una misma pizarra",
+        "fr": "Dessinez et écrivez ensemble sur un même tableau",
+        "id": "Menggambar dan menulis bersama di satu papan",
+        "my": "ဘုတ်တစ်ခုတည်းတွင် အတူတကွ ပုံဆွဲပြီး စာရေးပါ",
+        "pt": "Desenhem e escrevam juntos no mesmo quadro",
+        "rn": "Mushushanye kandi mwandike hamwe ku rubaho rumwe",
+        "rw": "Mushushanye kandi mwandikire hamwe ku kibaho kimwe",
+        "so": "Ku wada sawira oo ku wada qora hal sabuurad",
+        "sw": "Choreni na kuandika pamoja kwenye ubao mmoja",
+        "th": "วาดและเขียนด้วยกันบนกระดานเดียว",
+        "tl": "Sama-samang gumuhit at magsulat sa iisang board",
+        "uk": "Малюйте й пишіть разом на одній дошці"
+    },
+    "versions": [
+        "5d8e2b980a49206cb6b8c414756c7d668c5979e917ae4290c7a97722c0d32de1"
+    ]
+}

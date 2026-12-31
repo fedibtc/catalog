@@ -15,6 +15,9 @@
     "format:check": "prettier --check \"app/**/*.{ts,tsx,css}\"",
     "type-check": "tsc --noEmit",
     "lint:all": "bun run lint:check && bun run format:check && bun run type-check",
+    "chat-apps:build": "bun chat-apps/build.ts",
+    "chat-apps:dev": "bun chat-apps/dev/serve.ts",
+    "chat-apps:test": "bun test ./chat-apps",
     "test:e2e": "bunx playwright test",
     "test:e2e:ui": "bunx playwright test --ui",
     "test:e2e:headed": "bunx playwright test --headed",
@@ -36,6 +39,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
+    "@types/bun": "1.2.13",
     "@types/node": "^20.19.43",
     "@types/react": "^18",
     "@types/react-dom": "^18",
