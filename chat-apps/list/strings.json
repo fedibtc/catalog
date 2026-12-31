@@ -1,0 +1,178 @@
+{
+    "en": {
+        "name-list": "Name this list",
+        "count": "{{done}} of {{all}} done",
+        "add-something": "Add something",
+        "add": "Add",
+        "ill-do-it": "I'll do it",
+        "you": "You",
+        "take-off": "Take my name off",
+        "delete": "Delete",
+        "full": "This list is full. You can still read it."
+    },
+    "am": {
+        "name-list": "ለዝርዝሩ ስም ይስጡ",
+        "count": "ከ{{all}} {{done}} ተጠናቋል",
+        "add-something": "የሆነ ነገር ይጨምሩ",
+        "add": "ጨምር",
+        "ill-do-it": "እኔ አደርገዋለሁ",
+        "you": "እርስዎ",
+        "take-off": "ስሜን አስወግድ",
+        "delete": "ሰርዝ",
+        "full": "ይህ ዝርዝር ሞልቷል። አሁንም ማንበብ ይችላሉ።"
+    },
+    "ar": {
+        "name-list": "سمِّ هذه القائمة",
+        "count": "تم {{done}} من {{all}}",
+        "add-something": "أضِف شيئًا",
+        "add": "أضِف",
+        "ill-do-it": "سأتولى ذلك",
+        "you": "أنت",
+        "take-off": "أزِل اسمي",
+        "delete": "احذف",
+        "full": "هذه القائمة ممتلئة. لا يزال بإمكانك قراءتها."
+    },
+    "ara": {
+        "name-list": "Adi isim le lista de",
+        "count": "{{done}} min {{all}} kalas",
+        "add-something": "Zidu haja",
+        "add": "Zidu",
+        "ill-do-it": "Ana bi amulu",
+        "you": "Inta",
+        "take-off": "Shilu isim tai",
+        "delete": "Masa",
+        "full": "Lista de malyan. Inta lisa bi agder agra."
+    },
+    "es": {
+        "name-list": "Ponle nombre a la lista",
+        "count": "{{done}} de {{all}} listo",
+        "add-something": "Agrega algo",
+        "add": "Agregar",
+        "ill-do-it": "Yo me encargo",
+        "you": "Tú",
+        "take-off": "Quitar mi nombre",
+        "delete": "Borrar",
+        "full": "Esta lista está llena. Todavía puedes leerla."
+    },
+    "fr": {
+        "name-list": "Nommer cette liste",
+        "count": "{{done}} sur {{all}} fait",
+        "add-something": "Ajouter quelque chose",
+        "add": "Ajouter",
+        "ill-do-it": "Je m'en charge",
+        "you": "Vous",
+        "take-off": "Retirer mon nom",
+        "delete": "Supprimer",
+        "full": "Cette liste est pleine. Vous pouvez toujours la lire."
+    },
+    "id": {
+        "name-list": "Beri nama daftar ini",
+        "count": "{{done}} dari {{all}} selesai",
+        "add-something": "Tambahkan sesuatu",
+        "add": "Tambah",
+        "ill-do-it": "Biar aku",
+        "you": "Kamu",
+        "take-off": "Hapus namaku",
+        "delete": "Hapus",
+        "full": "Daftar ini penuh. Kamu masih bisa membacanya."
+    },
+    "my": {
+        "name-list": "ဤစာရင်းကို အမည်ပေးပါ",
+        "count": "{{all}} ခုတွင် {{done}} ခု ပြီးပြီ",
+        "add-something": "တစ်ခုခု ထည့်ပါ",
+        "add": "ထည့်သည်",
+        "ill-do-it": "ကျွန်ုပ် လုပ်မည်",
+        "you": "သင်",
+        "take-off": "ကျွန်ုပ်၏အမည်ကို ဖယ်ရှားပါ",
+        "delete": "ဖျက်သည်",
+        "full": "ဤစာရင်း ပြည့်နေပါပြီ။ ဆက်လက် ဖတ်ရှုနိုင်ပါသည်။"
+    },
+    "pt": {
+        "name-list": "Dê um nome à lista",
+        "count": "{{done}} de {{all}} concluído",
+        "add-something": "Adicione algo",
+        "add": "Adicionar",
+        "ill-do-it": "Eu faço",
+        "you": "Você",
+        "take-off": "Tirar meu nome",
+        "delete": "Excluir",
+        "full": "Esta lista está cheia. Você ainda pode lê-la."
+    },
+    "rn": {
+        "name-list": "Ha izina uru rutonde",
+        "count": "{{done}} kuri {{all}} vyakozwe",
+        "add-something": "Ongeramwo ikintu",
+        "add": "Ongeramwo",
+        "ill-do-it": "Ndabikora",
+        "you": "Wewe",
+        "take-off": "Kuraho izina ryanje",
+        "delete": "Futa",
+        "full": "Uru rutonde rwuzuye. Uracashobora kurusoma."
+    },
+    "rw": {
+        "name-list": "Ita uru rutonde izina",
+        "count": "{{done}} kuri {{all}} byakozwe",
+        "add-something": "Ongeraho ikintu",
+        "add": "Ongeraho",
+        "ill-do-it": "Ndabikora",
+        "you": "Wowe",
+        "take-off": "Kuraho izina ryanjye",
+        "delete": "Siba",
+        "full": "Uru rutonde rwuzuye. Uracyashobora kurusoma."
+    },
+    "so": {
+        "name-list": "U bixi liiskan magac",
+        "count": "{{done}} ka mid ah {{all}} waa dhammaad",
+        "add-something": "Wax ku dar",
+        "add": "Kudar",
+        "ill-do-it": "Aniga ayaa qabanaya",
+        "you": "Adi",
+        "take-off": "Ka saar magacayga",
+        "delete": "Tirtir",
+        "full": "Liiskani wuu buuxaa. Weli waad akhrin kartaa."
+    },
+    "sw": {
+        "name-list": "Ipe orodha hii jina",
+        "count": "{{done}} kati ya {{all}} tayari",
+        "add-something": "Ongeza kitu",
+        "add": "Ongeza",
+        "ill-do-it": "Nitafanya",
+        "you": "Wewe",
+        "take-off": "Ondoa jina langu",
+        "delete": "Futa",
+        "full": "Orodha hii imejaa. Bado unaweza kuisoma."
+    },
+    "th": {
+        "name-list": "ตั้งชื่อรายการนี้",
+        "count": "เสร็จแล้ว {{done}} จาก {{all}}",
+        "add-something": "เพิ่มรายการ",
+        "add": "เพิ่ม",
+        "ill-do-it": "ฉันทำเอง",
+        "you": "คุณ",
+        "take-off": "เอาชื่อฉันออก",
+        "delete": "ลบ",
+        "full": "รายการนี้เต็มแล้ว แต่คุณยังอ่านได้"
+    },
+    "tl": {
+        "name-list": "Pangalanan ang listahan",
+        "count": "{{done}} sa {{all}} tapos na",
+        "add-something": "Magdagdag ng kahit ano",
+        "add": "Idagdag",
+        "ill-do-it": "Ako na",
+        "you": "Ikaw",
+        "take-off": "Alisin ang pangalan ko",
+        "delete": "Tanggalin",
+        "full": "Puno na ang listahang ito. Mababasa pa rin ito."
+    },
+    "uk": {
+        "name-list": "Назвіть цей список",
+        "count": "Готово {{done}} з {{all}}",
+        "add-something": "Додайте щось",
+        "add": "Додати",
+        "ill-do-it": "Я зроблю",
+        "you": "Ви",
+        "take-off": "Прибрати моє ім'я",
+        "delete": "Видалити",
+        "full": "Цей список заповнений. Його ще можна читати."
+    }
+}

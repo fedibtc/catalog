@@ -9,7 +9,7 @@ export interface GroupContent {
     mods: Array<Mod>
 }
 
-function parseFile<T>(file: string, parse: (json: unknown) => T): T {
+export function parseFile<T>(file: string, parse: (json: unknown) => T): T {
     try {
         return parse(JSON.parse(readFileSync(file, "utf8")))
     } catch (error) {
@@ -18,7 +18,7 @@ function parseFile<T>(file: string, parse: (json: unknown) => T): T {
 }
 
 /** Folders in `parent` that have a `meta.json`. */
-function foldersIn(parent: string): Array<string> {
+export function foldersIn(parent: string): Array<string> {
     return readdirSync(parent).filter((name) =>
         existsSync(path.join(parent, name, "meta.json")),
     )

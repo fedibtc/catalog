@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
         "out/**",
         "build/**",
         "next-env.d.ts",
+        // Built from chat-apps/
+        "public/chat-apps/**",
     ]),
     eslintPluginPrettierRecommended,
 ])

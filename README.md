@@ -38,6 +38,22 @@ Mods are data about the site, the mod must be in a section directory in the `mod
 
 `/catalog.json` serves every mod as data, built at deploy time from `mods/` by `app/catalog.json/route.ts`. The Fedi app's Mini Apps tab reads it from `catalog.fedi.xyz` (Nightly reads the staging deployment), so a change to its fields is a change to the app's input: add fields freely, and keep `version: 1` fields as they are.
 
+## Chat apps
+
+A chat app is a small script that people in one encrypted chat use together, like a shared list. `chat-apps/<id>/` has its source: `main.ts`, its texts in `strings.json`, and `meta.json` with its name, a line about it and its `versions`. The app runs in a page without network or storage and talks to the chat through `window.webxdc`, the open format from [webxdc.org](https://webxdc.org).
+
+```
+bun run chat-apps:dev whiteboard    # three people in one chat, at localhost:3024
+bun run chat-apps:test
+bun run chat-apps:build whiteboard  # after every change
+```
+
+The build writes `public/chat-apps/<sha256 of the file>.js` and puts the hash first in `versions`. Commit both. A chat that uses an app stays on its version, so keep the old files. To withdraw a version, take its hash out of `versions`.
+
+The icon is `public/chat-apps/<id>.png`: 192 x 192, under 20 KB, a white symbol on a plain colour that fills the square. `icon.svg` is its source.
+
+`/chat-apps.json` serves the apps to the Fedi app, checked and built at deploy time by `app/chat-apps.json/route.ts`. As with `catalog.json`, add fields freely and keep `version: 1` fields as they are.
+
 ## Creating a PR
 
 Fork this repo on replit or clone it locally with: 

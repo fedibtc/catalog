@@ -1,0 +1,42 @@
+{
+    "id": "list",
+    "name": {
+        "en": "Shared list",
+        "am": "የጋራ ዝርዝር",
+        "ar": "قائمة مشتركة",
+        "ara": "Lista ta kulu nas",
+        "es": "Lista compartida",
+        "fr": "Liste partagée",
+        "id": "Daftar bersama",
+        "my": "မျှဝေထားသော စာရင်း",
+        "pt": "Lista compartilhada",
+        "rn": "Urutonde dusangiye",
+        "rw": "Urutonde dusangiye",
+        "so": "Liis la wadaago",
+        "sw": "Orodha ya pamoja",
+        "th": "รายการร่วมกัน",
+        "tl": "Listahan ng lahat",
+        "uk": "Спільний список"
+    },
+    "about": {
+        "en": "Who brings what, and what is done",
+        "am": "ማን ምን እንደሚያመጣ እና ምን እንደተጠናቀቀ",
+        "ar": "من يحضر ماذا، وما الذي تم",
+        "ara": "Munu bi jibu shunu, wa shunu al kalas",
+        "es": "Quién trae qué y qué está listo",
+        "fr": "Qui apporte quoi, et ce qui est fait",
+        "id": "Siapa membawa apa, dan apa yang sudah selesai",
+        "my": "ဘယ်သူက ဘာယူလာမည်၊ ဘာတွေ ပြီးပြီ",
+        "pt": "Quem traz o quê e o que já foi feito",
+        "rn": "Uzana iki, n'ivyakozwe",
+        "rw": "Uzana iki, n'ibyakozwe",
+        "so": "Yaa keenaya maxay, iyo waxa dhammaaday",
+        "sw": "Nani analeta nini, na nini kimekamilika",
+        "th": "ใครเอาอะไรมา และอะไรเสร็จแล้ว",
+        "tl": "Sino ang magdadala ng ano, at ano ang tapos na",
+        "uk": "Хто що приносить і що вже готово"
+    },
+    "versions": [
+        "d21be6045069a13f10948be81032f9f120490bb7df9ff9299e6ea3b96460c5ae"
+    ]
+}
