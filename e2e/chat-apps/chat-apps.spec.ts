@@ -87,9 +87,13 @@ test("chat-apps.json has every app, and the files match", async ({
         "marbles",
         "whiteboard",
     ])
-    for (const { id, name, about, iconUrl, versions } of apps) {
+    for (const app of apps) {
+        const { id, name, about, categoryCode, iconUrl, versions } = app
         expect(name.en).toBeTruthy()
         expect(about.en).toBeTruthy()
+        expect(categoryCode).toBe(
+            ["list", "whiteboard"].includes(id) ? "productivities" : "games",
+        )
         expect((await request.get(iconUrl)).ok()).toBe(true)
         expect(versions.length).toBeGreaterThan(0)
         for (const { sha256, size, format } of versions) {

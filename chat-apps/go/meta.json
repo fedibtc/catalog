@@ -36,6 +36,7 @@
         "tl": "Para sa 2 manlalaro, sa maliit, katamtaman, o buong board.",
         "uk": "Для 2 гравців, на малій, середній або повній дошці."
     },
+    "categoryCode": "games",
     "format": "script-2",
     "versions": [
         "6cbf11a1bc2779f81a2c7bcf5f922c55ec7eb0cc47f7070ce07c09f901158c2b"
