@@ -40,7 +40,7 @@ Mods are data about the site, the mod must be in a section directory in the `mod
 
 ## Chat apps
 
-A chat app is a small script that people in one encrypted chat use together, like a shared list. `chat-apps/<id>/` has its source: `main.ts`, its texts in `strings.json`, and `meta.json` with its name, a line about it and its `versions`. The app runs in a page without network or storage and talks to the chat through `window.webxdc`, the open format from [webxdc.org](https://webxdc.org).
+A chat app is a small script that people in one encrypted chat use together, like a shared list. `chat-apps/<id>/` has its source: `main.ts`, its texts in `strings.json`, and `meta.json` with its name, a line about it, its `versions` and its `categoryCode`, one of those in `app/lib/categories.ts`: Fedi lists the app there as well as under "For chats". The app runs in a page without network or storage and talks to the chat through `window.webxdc`, the open format from [webxdc.org](https://webxdc.org).
 
 ```
 bun run chat-apps:dev whiteboard    # three people in one chat, at localhost:3024

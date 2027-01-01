@@ -36,6 +36,7 @@
         "tl": "Para sa 2 manlalaro. Pitikin ang mga holen palabas ng bilog.",
         "uk": "Для 2 гравців. Вибивайте кульки з кола."
     },
+    "categoryCode": "games",
     "format": "script-2",
     "versions": [
         "4c66b2e06673975e3fe98f313160b27058a9af3e73977f5ce2274177c6e6c356"

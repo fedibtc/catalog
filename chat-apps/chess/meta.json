@@ -36,6 +36,7 @@
         "tl": "Para sa 2 manlalaro. Walang orasan, kaya huwag magmadali.",
         "uk": "Для 2 гравців. Годинника немає, тож не поспішайте."
     },
+    "categoryCode": "games",
     "format": "script-2",
     "versions": [
         "802633cdb0761f50c8bdfb1ef741a9d87b683b5c7ca049d69b8a8c10fe7f36ca"

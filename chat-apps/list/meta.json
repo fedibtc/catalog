@@ -36,6 +36,7 @@
         "tl": "Sino ang magdadala ng ano, at ano ang tapos na",
         "uk": "Хто що приносить і що вже готово"
     },
+    "categoryCode": "productivities",
     "format": "script-1",
     "versions": [
         "d21be6045069a13f10948be81032f9f120490bb7df9ff9299e6ea3b96460c5ae"

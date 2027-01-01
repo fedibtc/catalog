@@ -2,6 +2,7 @@ import { createHash } from "crypto"
 import { existsSync, readFileSync } from "fs"
 import path from "path"
 import { z } from "zod"
+import { categoryCodes } from "./categories"
 import { foldersIn, parseFile } from "./loadMods"
 
 const SOURCE = "chat-apps"
@@ -20,6 +21,8 @@ const chatAppSchema = z
         id: z.string().regex(/^[a-z0-9-]+$/),
         name: textSchema,
         about: textSchema,
+        // Fedi lists the app there too, next to its "For chats"
+        categoryCode: z.enum(categoryCodes),
         // what the app needs of Fedi: script-2 adds `starter`, `setup` and
         // `removed` to `webxdc.fedi`. Fedi leaves out what it doesn't know.
         format: z.enum(["script-1", "script-2"]),
@@ -72,7 +75,8 @@ function checkIcon(file: string) {
 /** Every chat app with its versions. Whatever is wrong fails the build. */
 export function loadChatApps() {
     return foldersIn(SOURCE).map((folder) => {
-        const { id, name, about, format, versions } = readMeta(folder)
+        const { id, name, about, categoryCode, format, versions } =
+            readMeta(folder)
         if (id !== folder)
             throw new Error(`${metaFile(folder)} has the id "${id}"`)
         checkIcon(path.join(SERVED, `${id}.png`))
@@ -80,6 +84,7 @@ export function loadChatApps() {
             id,
             name,
             about,
+            categoryCode,
             iconUrl: `/chat-apps/${id}.png`,
             versions: versions.map((sha256) => readVersion(sha256, format)),
         }
